@@ -7,7 +7,6 @@
     hyprpaper
     hyprshot
     hyprsunset
-    hyprlock
     wlogout
     rofi
     wl-clipboard
@@ -74,7 +73,16 @@
 
     # --- Docs, papers, LaTeX ---
     texliveFull
+    texlab # LaTeX LSP (nvim completion)
     zathura
+    # sioyek's native Wayland backend never maps a window under Hyprland; force XWayland.
+    (symlinkJoin {
+      name = "sioyek";
+      paths = [ sioyek ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = "wrapProgram $out/bin/sioyek --set QT_QPA_PLATFORM xcb";
+    })
+    (writeScriptBin "refs-zotero" (builtins.readFile ./scripts/refs-zotero))
     pandoc
     papis
     obsidian

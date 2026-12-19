@@ -37,6 +37,10 @@
         IdentitiesOnly = true;
         ProxyJump = "debian";
       };
+      amd = {
+        HostName="128.100.241.131";
+        User="hooman";
+      };
     };
   };
 }

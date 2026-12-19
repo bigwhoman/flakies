@@ -23,6 +23,7 @@
     extraGroups = [ "vscode-server" "i2c" "networkmanager" "wheel" "docker" "libvirtd" "audio" "dialout" "plugdev" ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICs9+7homZ6YB8UhpfvQ80yLr5zD8Z6KlEQ3RXRKETCW bigwhoman@arch"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJcYWRfMYX+Nym9YU8hu9B8+agl4yhC/eqMaL6rzkpRa bigwhoman@arch"
     ];
   };
 
@@ -30,6 +31,9 @@
     enable = true;
     settings = {
       PasswordAuthentication = false;
+      # Also disables the PAM password prompt, so only keys work.
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
       X11Forwarding = true;
       AllowUsers = [ "bigwhoman" ];
     };

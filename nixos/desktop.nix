@@ -2,6 +2,9 @@
 
 {
   programs.hyprland.enable = true;
+  # Installs hyprlock and creates /etc/pam.d/hyprlock. Without the PAM entry
+  # hyprlock falls back to pam.d/other (deny-all) and can never be unlocked.
+  programs.hyprlock.enable = true;
 
   services.xserver.enable = true;
   services.xserver.xkb = {
